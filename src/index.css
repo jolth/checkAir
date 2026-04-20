@@ -1,0 +1,156 @@
+@import 'leaflet/dist/leaflet.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #0f172a;
+  --bg-panel: rgba(30, 41, 59, 0.7);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  --aqi-good: #10b981;
+  --aqi-moderate: #eab308;
+  --aqi-unhealthy: #f97316;
+  --aqi-hazardous: #ef4444;
+
+  --accent: #3b82f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.left-panel {
+  width: 400px;
+  background-color: var(--bg-main);
+  padding: 2rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  overflow-y: auto;
+}
+
+.right-panel {
+  flex: 1;
+  position: relative;
+}
+
+.glass-card {
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-glass);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.chart-container {
+  height: 250px;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.custom-marker {
+  background: transparent;
+  border: none;
+}
+
+.marker-pin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  border: 3px solid white;
+  transition: transform 0.3s ease;
+  font-size: 14px;
+}
+
+.marker-pin:hover {
+  transform: scale(1.15);
+  cursor: pointer;
+}
+
+.marker-good { background-color: var(--aqi-good); }
+.marker-moderate { background-color: var(--aqi-moderate); }
+.marker-unhealthy { background-color: var(--aqi-unhealthy); }
+.marker-hazardous { background-color: var(--aqi-hazardous); }
+
+.text-good { color: var(--aqi-good); }
+.text-moderate { color: var(--aqi-moderate); }
+.text-unhealthy { color: var(--aqi-unhealthy); }
+.text-hazardous { color: var(--aqi-hazardous); }
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Customizing Recharts tooltip for glassmorphism */
+.custom-tooltip {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-glass);
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+}
